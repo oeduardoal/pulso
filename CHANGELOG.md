@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- Pulso no longer quits when a network interface resets its byte counters, for example after sleep or when a VPN connects. A daily total corrupted by this is cleared on the next launch.
+
 ## [0.1.2] - 2026-11-16
 
 ### Changed

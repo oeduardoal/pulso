@@ -25,6 +25,16 @@ import Testing
     }
 }
 
+@Suite struct NetworkCounterTests {
+    @Test func countsBytesSinceTheLastRead() {
+        #expect(ByteCounter.delta(1_500, since: 1_000) == 500)
+    }
+
+    @Test func treatsAResetCounterAsNoTraffic() {
+        #expect(ByteCounter.delta(10, since: 1_000) == 0)
+    }
+}
+
 @Suite struct MenuBarOrderTests {
     @Test func keepsOrderAndHidesModules() {
         let modules = Pref.menuBarModules(order: "network,cpu", hidden: "disk,battery")

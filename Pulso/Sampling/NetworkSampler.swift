@@ -42,8 +42,8 @@ struct NetworkSampler {
         if let counters = Self.counters(for: interface.bsd) {
             if let previous, previous.interface == interface.bsd {
                 let elapsed = max(now.timeIntervalSince(previousTime), 0.001)
-                let received = counters.received &- previous.received
-                let sent = counters.sent &- previous.sent
+                let received = ByteCounter.delta(counters.received, since: previous.received)
+                let sent = ByteCounter.delta(counters.sent, since: previous.sent)
                 reading.download = Double(received) / elapsed
                 reading.upload = Double(sent) / elapsed
                 today.add(received: received, sent: sent)
@@ -188,6 +188,8 @@ private struct DailyTotals {
         if stored?["day"] as? String == totals.day {
             totals.received = (stored?["received"] as? NSNumber)?.uint64Value ?? 0
             totals.sent = (stored?["sent"] as? NSNumber)?.uint64Value ?? 0
+            // 0.1.2 and earlier could save a wrapped-around total after a counter reset; start that day over.
+            if max(totals.received, totals.sent) > 1 << 50 { totals.received = 0; totals.sent = 0 }
         }
         return totals
     }

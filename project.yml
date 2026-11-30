@@ -75,6 +75,7 @@ targets:
     sources:
       - PulsoTests
       - Pulso/Sampling/NettopParser.swift
+      - Pulso/Sampling/ByteCounter.swift
       - Pulso/Sampling/Series.swift
       - Pulso/Shared/Preferences.swift
       - Pulso/Shared/Module.swift
