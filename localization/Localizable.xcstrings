@@ -55,6 +55,24 @@
         }
       }
     },
+    "action.checkForUpdates": {
+      "comment": "Status item right-click menu",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for Updates…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procurar Atualizações…"
+          }
+        }
+      }
+    },
     "action.copyLocalIP": {
       "extractionState": "manual",
       "localizations": {

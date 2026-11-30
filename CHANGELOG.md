@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Automatic updates with [Sparkle](https://sparkle-project.org): Pulso checks for a new version shortly after launch and every 6 hours, shows what changed and installs it on request. Check for Updates is also in the status item's right-click menu.
+
 ## [0.1.3] - 2026-11-30
 
 ### Fixed

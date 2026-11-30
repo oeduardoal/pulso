@@ -1,5 +1,6 @@
 import AppKit
 import ServiceManagement
+import Sparkle
 import SwiftUI
 
 @main
@@ -19,6 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var panel: StatusPanel!
     private var settingsWindow: NSWindow?
+    // Checks the feed shortly after launch and every 6 hours (Info.plist). Release builds only.
+    private let updater = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: nil, userDriverDelegate: UpdateAlerts.shared)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Pref.register()
@@ -28,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             UserDefaults.standard.set(true, forKey: Pref.launchAtLoginSet)
             try? SMAppService.mainApp.register()
         }
+        updater.startUpdater()
         #endif
         Monitor.shared.start()
         Monitor.shared.alerts.requestAuthorization()
@@ -89,6 +93,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let about = NSMenuItem(title: L("action.about"), action: #selector(showAbout), keyEquivalent: "")
         about.target = self
         menu.addItem(about)
+        #if !DEBUG
+        let update = NSMenuItem(title: L("action.checkForUpdates"), action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+        update.target = updater
+        menu.addItem(update)
+        #endif
         let settings = NSMenuItem(title: L("action.settings"), action: #selector(openSettingsFromMenu), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
@@ -130,5 +139,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         NSApp.activate()
         settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+}
+
+/// A menu bar app has no window to come forward with, so bring the update alert to the front when Sparkle shows it.
+@MainActor
+private final class UpdateAlerts: NSObject, @preconcurrency SPUStandardUserDriverDelegate {
+    static let shared = UpdateAlerts()
+
+    var supportsGentleScheduledUpdateReminders: Bool { true }
+
+    func standardUserDriverWillHandleShowingUpdate(_ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState) {
+        NSApp.activate()
     }
 }

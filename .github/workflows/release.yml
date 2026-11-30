@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a tag like v0.1.0 builds a Developer ID signed, notarized DMG and publishes it as a
-# GitHub release with the matching CHANGELOG section as notes. See docs/RELEASING.md.
+# GitHub release with the matching CHANGELOG section as notes, plus the Sparkle feed (appcast.xml)
+# that installed copies check for updates. See docs/RELEASING.md.
 on:
   push:
     tags: ["v*.*.*"]
@@ -38,9 +39,10 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          SPARKLE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
         run: |
           missing=""
-          for name in P12 P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+          for name in P12 P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 SPARKLE_KEY; do
             [ -n "${!name}" ] || missing="$missing $name"
           done
           if [ -n "$missing" ]; then
@@ -90,6 +92,12 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: scripts/make-dmg.sh "$VERSION"
 
+      # Its own step, so the update signing key is never in the environment of the build above.
+      - name: Sign the update feed
+        env:
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+        run: scripts/make-appcast.sh "$VERSION"
+
       - name: Release notes
         run: |
           REPO_RAW="https://raw.githubusercontent.com/${{ github.repository }}/$TAG"
@@ -123,7 +131,8 @@ jobs:
         run: |
           prerelease=""
           [[ "$VERSION" == *-* ]] && prerelease="--prerelease"
-          gh release create "$TAG" "build/Pulso-$VERSION.dmg" "build/Pulso-$VERSION.dmg.sha256" \
+          # The app reads releases/latest/download/appcast.xml, so a prerelease never reaches it.
+          gh release create "$TAG" "build/Pulso-$VERSION.dmg" "build/Pulso-$VERSION.dmg.sha256" build/appcast.xml \
             --title "Pulso $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag $prerelease
 
       - name: Clean up

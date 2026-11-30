@@ -29,6 +29,7 @@ A menu bar system monitor for macOS. CPU, memory, disk, network, battery and sen
 - **Module panels**: 60 second charts, per-core usage, memory pressure, per-volume space with eject, SMART state and wear, network rates with per-process traffic, battery health and Bluetooth device batteries, every temperature sensor and fan.
 - **Desktop widgets**: small (CPU, memory) and medium (network).
 - **Alerts**: notifications when a reading stays above a threshold.
+- **Updates**: checks for new versions with [Sparkle](https://sparkle-project.org) and installs them on request.
 - **Localized**: English and Portuguese (Brazil), with locale-aware numbers, units and dates.
 - **Light on resources**: the monitor should not show up in its own process list.
 
@@ -55,11 +56,13 @@ Pulso is distributed outside the Mac App Store, signed with Developer ID and not
 
 Releases are signed with Developer ID and notarized by Apple, so they open without a security warning. Each release lists the DMG's SHA-256.
 
+Pulso checks for updates shortly after launch and every 6 hours, and asks before installing one. Right-click the status item and choose Check for Updates to look right away. Versions before 0.1.4 have no updater: install 0.1.4 or later once by hand.
+
 The design mockups the app was built from are in [`design/`](design/).
 
 ## Build from source
 
-You need Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The Xcode project is generated from `project.yml` and is not checked in.
+You need Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The Xcode project is generated from `project.yml` and is not checked in. Xcode fetches the one package dependency, [Sparkle](https://sparkle-project.org), on the first build.
 
 ```sh
 brew install xcodegen
@@ -82,7 +85,7 @@ Run the tests with:
 xcodebuild -project Pulso.xcodeproj -scheme Pulso -derivedDataPath build test
 ```
 
-Pulso runs as a menu bar app with no Dock icon. Click the status item to open the panel. Right-click it for Settings and Quit. Widgets and launch at login work best from `/Applications`.
+Pulso runs as a menu bar app with no Dock icon. Click the status item to open the panel. Right-click it for About, Settings and Quit. Debug builds never check for updates. Widgets and launch at login work best from `/Applications`.
 
 To run in Portuguese without changing the system language, pass `-AppleLanguages "(pt-BR)"` as a launch argument (Scheme > Run > Arguments in Xcode).
 

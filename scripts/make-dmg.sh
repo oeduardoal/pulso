@@ -34,6 +34,17 @@ xcodebuild -project Pulso.xcodeproj -scheme Pulso -configuration Release -derive
   CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM="$TEAM" \
   OTHER_CODE_SIGN_FLAGS="--timestamp" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
   -quiet build
+
+# Xcode signs Sparkle.framework but leaves its helpers ad hoc, which notarization rejects.
+# Sign them inside out with Developer ID, then reseal the app around them.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+SIGN=(codesign --force --sign "$IDENTITY" --options runtime --timestamp)
+"${SIGN[@]}" "$SPARKLE/Versions/B/XPCServices/Installer.xpc"
+"${SIGN[@]}" --preserve-metadata=entitlements "$SPARKLE/Versions/B/XPCServices/Downloader.xpc"
+"${SIGN[@]}" "$SPARKLE/Versions/B/Autoupdate"
+"${SIGN[@]}" "$SPARKLE/Versions/B/Updater.app"
+"${SIGN[@]}" "$SPARKLE"
+"${SIGN[@]}" --preserve-metadata=entitlements "$APP"
 codesign --verify --deep --strict --verbose=1 "$APP"
 
 echo "==> Packing $DMG"

@@ -20,7 +20,7 @@ Thanks for helping. This guide covers how to set up the project, the conventions
 ### Code
 
 - Swift and SwiftUI. Use AppKit only where SwiftUI cannot do the job (status item, panel window behavior, vibrancy).
-- No third-party dependencies without discussing it in an issue first.
+- No third-party dependencies without discussing it in an issue first. The only one is [Sparkle](https://sparkle-project.org), for updates.
 - Verify Apple API names and availability against current documentation. The deployment target is macOS 26.
 - Keep sampling cheap. Pulso must not show up in its own process list. Heavy samplers (process lists, per-process network) run only while the panel is open.
 
