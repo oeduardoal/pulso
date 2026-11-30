@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-30
+
 ### Added
 
 - Automatic updates with [Sparkle](https://sparkle-project.org): Pulso checks for a new version shortly after launch and every 6 hours, shows what changed and installs it on request. Check for Updates is also in the status item's right-click menu.
@@ -51,7 +53,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Release workflow that builds a Developer ID signed, notarized DMG and publishes it on GitHub.
 - English and Portuguese (Brazil) throughout, with locale-aware numbers, sizes, rates, temperatures, durations and times.
 
-[Unreleased]: https://github.com/oeduardoal/pulso/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/oeduardoal/pulso/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/oeduardoal/pulso/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/oeduardoal/pulso/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/oeduardoal/pulso/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/oeduardoal/pulso/compare/v0.1.0...v0.1.1
