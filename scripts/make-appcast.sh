@@ -25,7 +25,7 @@ else
 fi
 [[ "$ENCLOSURE" == *sparkle:edSignature=* ]] || { echo "sign_update gave no signature" >&2; exit 1; }
 
-# The changelog section as simple HTML for the update alert: headings and bullet points.
+# The changelog section as simple HTML for the update alert: headings, bullet points and links.
 NOTES="$(awk -v version="$VERSION" '
   $0 ~ "^## \\[" version "\\]" { found = 1; next }
   found && /^## \[/ { exit }
@@ -33,7 +33,7 @@ NOTES="$(awk -v version="$VERSION" '
   found && /^### / { if (list) print "</ul>"; list = 0; sub(/^### /, ""); print "<h3>" $0 "</h3>"; next }
   found && /^- / { if (!list) print "<ul>"; list = 1; sub(/^- /, ""); print "<li>" $0 "</li>"; next }
   END { if (list) print "</ul>" }
-' CHANGELOG.md)"
+' CHANGELOG.md | sed -E 's|\[([^]]+)\]\(([^)]+)\)|<a href="\2">\1</a>|g')"
 
 cat > build/appcast.xml <<XML
 <?xml version="1.0" encoding="utf-8"?>
