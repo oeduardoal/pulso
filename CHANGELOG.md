@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-30
+
 ### Fixed
 
 - Pulso no longer quits when a network interface resets its byte counters, for example after sleep or when a VPN connects. A daily total corrupted by this is cleared on the next launch.
@@ -45,7 +47,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Release workflow that builds a Developer ID signed, notarized DMG and publishes it on GitHub.
 - English and Portuguese (Brazil) throughout, with locale-aware numbers, sizes, rates, temperatures, durations and times.
 
-[Unreleased]: https://github.com/oeduardoal/pulso/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/oeduardoal/pulso/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/oeduardoal/pulso/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/oeduardoal/pulso/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/oeduardoal/pulso/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/oeduardoal/pulso/releases/tag/v0.1.0
